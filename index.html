@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>VESTE PIRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin:0;
+  font-family:'Montserrat', sans-serif;
+  background:#fff;
+  color:#111;
+}
+
+/* MENU */
+nav {
+  background:#111;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:12px;
+}
+
+nav button {
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:13px;
+  cursor:pointer;
+}
+
+/* CAPA NO TOPO */
+.banner {
+  height:120px;
+  background:url('capa.jpg') center no-repeat;
+  background-size:contain;
+  background-color:#000;
+}
+
+/* SEÇÕES */
+.secao {
+  display:none;
+  padding:30px;
+}
+
+.ativa {
+  display:block;
+}
+
+h2 {
+  text-align:center;
+  font-size:18px;
+}
+
+/* GRID */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:15px;
+  max-width:850px;
+  margin:auto;
+}
+
+/* PRODUTO */
+.produto {
+  background:#fff;
+  border-radius:8px;
+  padding:8px;
+  max-width:220px;
+  margin:auto;
+  transition:0.3s;
+}
+
+.produto:hover {
+  transform:scale(1.03);
+  box-shadow:0 5px 10px rgba(0,0,0,0.15);
+}
+
+.produto img {
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+/* TEXTO */
+h3 {
+  font-size:14px;
+  margin:5px 0;
+}
+
+.preco {
+  font-size:13px;
+  font-weight:bold;
+}
+
+.tag {
+  font-size:11px;
+  color:red;
+}
+
+/* CONTROLES */
+select {
+  width:100%;
+  padding:5px;
+  font-size:12px;
+}
+
+.btn {
+  background:black;
+  color:white;
+  border:none;
+  padding:8px;
+  font-size:13px;
+  width:100%;
+  margin-top:8px;
+}
+
+/* CARRINHO */
+.carrinho {
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:black;
+  color:white;
+  padding:8px;
+  font-size:12px;
+  border-radius:8px;
+}
+
+/* FINALIZAR */
+.finalizar {
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#25D366;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  font-size:14px;
+  border-radius:20px;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CAPA PRIMEIRO -->
+<div class="banner"></div>
+
+<!-- MENU LOGO ABAIXO -->
+<nav>
+  <button onclick="mostrar('home')">Início</button>
+  <button onclick="mostrar('camisas')">Camisas</button>
+  <button onclick="mostrar('calcas')">Calças</button>
+  <button onclick="mostrar('shorts')">Shorts</button>
+</nav>
+
+<div class="carrinho">🛒 <span id="qtd">0</span></div>
+
+<!-- HOME -->
+<div id="home" class="secao ativa">
+
+  <h2>VESTE PIRA</h2>
+
+  <p style="text-align:center; max-width:600px; margin:auto; line-height:1.6; font-size:14px;">
+
+  <strong>SUA LOJA DE MODA MASCULINA EM PIRAPORA</strong><br><br>
+
+  📍 Rua Montes Claros, 2033<br>
+  Bairro Cinquentenário – Pirapora MG<br><br>
+
+  🚚 Frete grátis em Pirapora<br><br>
+
+  💳 Pagamento via PIX, dinheiro ou cartão
+
+  </p>
+
+</div>
+
+<!-- CAMISAS -->
+<div id="camisas" class="secao">
+  <h2>Camisas</h2>
+  <div class="grid">
+
+    <div class="produto">
+      <img src="camisa1.jpg">
+      <p class="tag">🔥 MAIS VENDIDO</p>
+      <h3>Camisa Peruana Premium</h3>
+      <p class="preco">R$ 69,00</p>
+      <select id="c1"><option value="">Tam</option><option>M</option><option>G</option><option>GG</option></select>
+      <button class="btn" onclick="add('Camisa Peruana Premium','c1')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="camisa2.jpg">
+      <h3>Camisa Social Zara em Linho</h3>
+      <p class="preco">R$ 89,00</p>
+      <select id="c2"><option value="">Tam</option><option>M</option><option>G</option><option>GG</option></select>
+      <button class="btn" onclick="add('Camisa Social Zara em Linho','c2')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="camisa3.jpg">
+      <h3>Camisa 30.1</h3>
+      <p class="preco">R$ 34,90</p>
+      <select id="c3"><option value="">Tam</option><option>M</option><option>G</option><option>GG</option></select>
+      <button class="btn" onclick="add('Camisa 30.1','c3')">Adicionar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CALÇAS -->
+<div id="calcas" class="secao">
+  <h2>Calças</h2>
+  <div class="grid">
+
+    <div class="produto">
+      <img src="calca1.jpg">
+      <h3>Calça Jeans</h3>
+      <p class="preco">R$ 120,00</p>
+      <select id="c4"><option value="">Tam</option><option>38</option><option>40</option><option>42</option></select>
+      <button class="btn" onclick="add('Calça Jeans','c4')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="calca2.jpg">
+      <h3>Calça Slim</h3>
+      <p class="preco">R$ 130,00</p>
+      <select id="c5"><option value="">Tam</option><option>38</option><option>40</option><option>42</option></select>
+      <button class="btn" onclick="add('Calça Slim','c5')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="calca3.jpg">
+      <h3>Calça Sarja Alfaiataria</h3>
+      <p class="preco">R$ 149,00</p>
+      <select id="c6"><option value="">Tam</option><option>38</option><option>40</option><option>42</option></select>
+      <button class="btn" onclick="add('Calça Sarja Alfaiataria','c6')">Adicionar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SHORTS -->
+<div id="shorts" class="secao">
+  <h2>Shorts</h2>
+  <div class="grid">
+
+    <div class="produto">
+      <img src="short.jpg">
+      <p class="tag">🔥 MAIS VENDIDO</p>
+      <h3>Short Cargo Sarja</h3>
+      <p class="preco">R$ 75,00</p>
+      <select id="c7"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+      <button class="btn" onclick="add('Short Cargo Sarja','c7')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="short2.jpg">
+      <h3>Short Linho</h3>
+      <p class="preco">R$ 59,00</p>
+      <select id="c8"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+      <button class="btn" onclick="add('Short Linho','c8')">Adicionar</button>
+    </div>
+
+    <div class="produto">
+      <img src="short3.jpg">
+      <h3>Short Dryfit Elastano Premium</h3>
+      <p class="preco">R$ 60,00</p>
+      <select id="c9"><option value="">Tam</option><option>P</option><option>M</option><option>G</option></select>
+      <button class="btn" onclick="add('Short Dryfit Elastano Premium','c9')">Adicionar</button>
+    </div>
+
+  </div>
+</div>
+
+<button class="finalizar" onclick="finalizar()">
+Finalizar no WhatsApp
+</button>
+
+<script>
+
+let carrinho = [];
+
+function mostrar(secao){
+  document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+  document.getElementById(secao).classList.add('ativa');
+}
+
+function add(produto, id){
+  let tamanho = document.getElementById(id).value;
+
+  if(!tamanho){
+    alert("Escolha um tamanho");
+    return;
+  }
+
+  carrinho.push(produto + " - " + tamanho);
+  document.getElementById("qtd").innerText = carrinho.length;
+}
+
+function finalizar(){
+  if(carrinho.length === 0){
+    alert("Carrinho vazio");
+    return;
+  }
+
+  let numero = "553899897572";
+  let mensagem = "Olá! Quero comprar:\n\n";
+
+  carrinho.forEach(item => {
+    mensagem += "- " + item + "\n";
+  });
+
+  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`);
+}
+
+</script>
+
+</body>
+</html>
